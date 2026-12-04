@@ -3,75 +3,560 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Salvaguardia Beni Culturali - Le Radici della Legalità</title>
+    <title>Dalla legge alla tutela | Codice Rosso</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Animazione Editoriale: Spostamento asimmetrico e rotazione */
-        .art-img-box {
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-            border: 1px solid rgba(255,255,255,0.1);
-            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s ease;
+        .codice-nav {
+            --code-accent: #f04b5f;
         }
-        .art-img-box:hover {
-            transform: scale(1.04) rotate(-1deg);
-            box-shadow: 0 15px 35px rgba(141, 19, 36, 0.3);
+
+        [data-theme="light"] .codice-nav {
+            --code-accent: #c6283e;
+        }
+
+        .codice-nav .back-btn,
+        .codice-nav .nav-page-title {
+            color: var(--code-accent);
+        }
+
+        @media (max-width: 560px) {
+            .codice-nav {
+                gap: 12px;
+                padding: 12px 16px;
+            }
+
+            .codice-nav .back-btn,
+            .codice-nav .nav-page-title {
+                white-space: nowrap;
+            }
+
+            .codice-nav .back-btn {
+                font-size: 0.9rem;
+            }
+
+            .codice-nav .nav-page-title {
+                font-size: 0.72rem;
+                letter-spacing: 0.06em;
+            }
+        }
+
+        .codice-page {
+            --code-accent: #f04b5f;
+            --code-accent-soft: rgba(240, 75, 95, 0.14);
+            gap: 34px;
+        }
+
+        [data-theme="light"] .codice-page {
+            --code-accent: #c6283e;
+            --code-accent-soft: rgba(198, 40, 62, 0.1);
+        }
+
+        .codice-hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 230px;
+            align-items: center;
+            gap: 32px;
+            padding: clamp(28px, 5vw, 56px);
+            border: 1px solid var(--border-card);
+            border-radius: 24px;
+            background: linear-gradient(125deg, var(--code-accent-soft), var(--bg-card) 66%);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .codice-kicker,
+        .card-kicker {
+            color: var(--code-accent);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .codice-hero h1 {
+            max-width: 760px;
+            margin: 12px 0 16px;
+            color: var(--text-title);
+            font-size: clamp(2.4rem, 6vw, 4.6rem);
+            line-height: 1.04;
+            letter-spacing: -0.045em;
+        }
+
+        .codice-hero h1 span {
+            color: var(--code-accent);
+        }
+
+        .codice-lead {
+            max-width: 760px;
+            margin: 0;
+            color: var(--text-muted);
+            font-size: clamp(1.05rem, 2vw, 1.28rem);
+            line-height: 1.65;
+        }
+
+        .codice-years {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .codice-years span {
+            padding: 6px 12px;
+            border: 1px solid var(--border-card);
+            border-radius: 999px;
+            color: var(--text-title);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .codice-stamp {
+            display: grid;
+            width: 210px;
+            aspect-ratio: 1;
+            place-content: center;
+            justify-self: center;
+            border: 1px solid rgba(240, 75, 95, 0.55);
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--code-accent-soft), transparent 70%);
+            box-shadow: 0 0 0 14px rgba(240, 75, 95, 0.04), 0 0 55px var(--code-accent-soft);
+            color: var(--code-accent);
+            text-align: center;
+            transform: rotate(7deg);
+        }
+
+        .codice-stamp span {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .codice-stamp strong {
+            font-size: 5rem;
+            line-height: 0.98;
+            letter-spacing: -0.08em;
+        }
+
+        .codice-stamp small {
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+        }
+
+        .law-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .codice-page .law-card {
+            display: grid;
+            grid-template-columns: minmax(230px, 0.7fr) minmax(0, 1.3fr);
+            min-width: 0;
+            max-width: none;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            background: var(--bg-card);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .codice-page .law-card:nth-child(even) {
+            grid-template-columns: minmax(0, 1.3fr) minmax(230px, 0.7fr);
+        }
+
+        .codice-page .law-card:nth-child(even) .law-media {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .codice-page .law-card:nth-child(even) .law-card-body {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        #svolta-2019 {
+            grid-template-columns: minmax(0, 1.45fr) minmax(190px, 0.55fr);
+        }
+
+        .law-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--code-accent);
+            box-shadow: 0 20px 42px rgba(0, 0, 0, 0.23);
+        }
+
+        .law-media {
+            position: relative;
+            display: grid;
+            width: 100%;
+            min-height: 220px;
+            margin: 0;
+            place-items: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #401b2c, #17243d 70%);
+        }
+
+        [data-theme="light"] .law-media {
+            background: linear-gradient(135deg, #f8e6e9, #e8edf5 70%);
+        }
+
+        .law-media > img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        #svolta-2019 .law-media > img {
+            object-position: 20% center;
+        }
+
+        .law-card:hover .law-media > img {
+            transform: scale(1.04);
+        }
+
+        .law-photo-caption {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            padding: 7px 11px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .law-graphic {
+            position: relative;
+            display: grid;
+            width: 100%;
+            height: 100%;
+            min-height: 220px;
+            place-items: center;
+            overflow: hidden;
+            color: var(--code-accent);
+            background:
+                radial-gradient(circle at 75% 20%, rgba(240, 75, 95, 0.22), transparent 30%),
+                linear-gradient(135deg, rgba(240, 75, 95, 0.1), rgba(17, 26, 47, 0.3));
+        }
+
+        [data-theme="light"] .law-graphic {
+            background:
+                radial-gradient(circle at 75% 20%, rgba(198, 40, 62, 0.15), transparent 30%),
+                linear-gradient(135deg, #fff4f5, #eef1f7);
+        }
+
+        .shield-graphic svg {
+            width: 124px;
+            height: 124px;
+            filter: drop-shadow(0 10px 24px rgba(240, 75, 95, 0.22));
+        }
+
+        .shield-label {
+            position: absolute;
+            right: 22px;
+            bottom: 18px;
+            color: var(--text-muted);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .law-card-body {
+            padding: clamp(22px, 3vw, 32px);
+        }
+
+        .law-card h2 {
+            margin: 8px 0 14px;
+            color: var(--text-title);
+            font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+            line-height: 1.25;
+        }
+
+        .law-card p,
+        .law-card li {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.7;
+        }
+
+        .law-card p + p {
+            margin-top: 12px;
+        }
+
+        .law-points {
+            display: grid;
+            gap: 9px;
+            margin: 16px 0 0;
+            padding-left: 20px;
+        }
+
+        .law-points li::marker {
+            color: var(--code-accent);
+        }
+
+        .law-note {
+            margin-top: 16px;
+            padding: 13px 15px;
+            border-left: 3px solid var(--code-accent);
+            border-radius: 0 10px 10px 0;
+            background: var(--code-accent-soft);
+            color: var(--text-title);
+            font-size: 0.91rem;
+            line-height: 1.6;
+        }
+
+        .law-reflection,
+        .law-sources {
+            padding: clamp(24px, 4vw, 40px);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            background: var(--bg-card);
+        }
+
+        .law-reflection h2,
+        .law-sources h2 {
+            margin: 8px 0 12px;
+            color: var(--text-title);
+            font-size: clamp(1.5rem, 3vw, 2.1rem);
+            line-height: 1.25;
+        }
+
+        .law-reflection p,
+        .law-sources p {
+            max-width: 850px;
+            color: var(--text-muted);
+            line-height: 1.75;
+        }
+
+        .help-link {
+            display: inline-flex;
+            margin-top: 18px;
+            color: var(--code-accent);
+            font-weight: 700;
+            text-underline-offset: 4px;
+        }
+
+        .source-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px 24px;
+            margin: 20px 0 0;
+            padding-left: 20px;
+        }
+
+        .source-list li {
+            color: var(--code-accent);
+            line-height: 1.55;
+        }
+
+        .source-list a {
+            color: var(--text-title);
+            text-underline-offset: 4px;
+        }
+
+        .source-list a:hover,
+        .source-list a:focus-visible {
+            color: var(--code-accent);
+        }
+
+        @media (max-width: 800px) {
+            .codice-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .codice-stamp {
+                width: 145px;
+                justify-self: start;
+                margin-left: 8px;
+            }
+
+            .codice-stamp strong {
+                font-size: 3.8rem;
+            }
+
+            .codice-page .law-card,
+            .codice-page .law-card:nth-child(even) {
+                grid-template-columns: 1fr;
+            }
+
+            #svolta-2019 {
+                grid-template-columns: 1fr;
+            }
+
+            .codice-page .law-card:nth-child(even) .law-media,
+            .codice-page .law-card:nth-child(even) .law-card-body {
+                grid-column: auto;
+                grid-row: auto;
+            }
+
+            .law-media,
+            .law-graphic {
+                min-height: 200px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .codice-page {
+                gap: 22px;
+            }
+
+            .codice-hero {
+                padding: 24px;
+                border-radius: 18px;
+            }
+
+            .law-media,
+            .law-graphic {
+                min-height: 180px;
+            }
+
+            .source-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .law-card,
+            .law-media > img {
+                transition: none;
+            }
+
+            .law-card:hover,
+            .law-card:hover .law-media > img {
+                transform: none;
+            }
         }
     </style>
 </head>
 <body>
     <div class="page-transition-overlay"></div>
-    
+
     <button id="theme-toggle" class="theme-toggle-btn">
         <span class="icon-sun">☀️</span>
         <span class="icon-moon">🌙</span>
     </button>
-    
-    <nav class="subpage-nav">
-        <a href="index.html" class="back-btn">&larr; Torna alla Home</a>
-        <span class="nav-page-title">Beni Culturali</span>
+
+    <nav class="subpage-nav codice-nav">
+        <a href="index.html#site-content" class="back-btn">&larr; Torna alla Home</a>
+        <span class="nav-page-title">Codice Rosso</span>
     </nav>
 
-    <main class="container subpage-content">
-        
-        <header style="margin-bottom: 40px; text-align: center;">
-            <h1 style="font-size: 2.8rem; letter-spacing: 1px;">Tutela dei Beni Culturali</h1>
-            <p class="subtitle" style="color: var(--accent-color); font-weight: bold; font-size: 1.2rem; margin-top: 10px;">
-                Proteggere l'Arte, la Storia e l'Identità Nazionale
-            </p>
+    <main class="container subpage-content codice-page">
+        <header class="codice-hero">
+            <div>
+                <p class="codice-kicker">Percorso normativo · Italia</p>
+                <h1>Dalla legge <span>alla tutela</span></h1>
+                <p class="codice-lead">Il Codice Rosso e l'evoluzione della legislazione italiana contro la violenza di genere.</p>
+                <div class="codice-years" aria-label="Le tappe raccontate">
+                    <span>2019 · Codice Rosso</span>
+                    <span>2023 · Tutele rafforzate</span>
+                    <span>2025 · Femminicidio</span>
+                </div>
+            </div>
+            <div class="codice-stamp" aria-hidden="true">
+                <span>Legge</span>
+                <strong>69</strong>
+                <small>2019</small>
+            </div>
         </header>
 
-        <div class="split-container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px; gap: 50px;">
-            
-            <section class="text-column-glass" style="flex: 1.4;">
-                <h2>Chi era Paolo Borsellino</h2>
-                <p>Nato a Palermo il 19 gennaio 1940, fu un magistrato italiano che dedicò tutta la sua vita alla lotta contro la mafia, diventando uno dei simboli più importanti della giustizia e del coraggio civile in Italia.</p>
-                <p>Insieme al magistrato Giovanni Falcone combatté la criminalità organizzata siciliana, in particolare l’organizzazione mafiosa chiamata Cosa Nostra.</p>
-                
-                <h3 style="margin-top: 25px; color: var(--accent-color);">La lotta contro la mafia</h3>
-                <p>Negli anni ’80 Borsellino lavorò nel “pool antimafia” di Palermo, un gruppo di magistrati creato per indagare sulla mafia in modo coordinato. Grazie al loro lavoro fu possibile realizzare il famoso Maxiprocesso di Palermo, uno dei processi più importanti della storia italiana, che portò alla condanna di centinaia di mafiosi.</p>
-
-                <blockquote style="margin: 25px 0;">
-                    “La lotta alla mafia dev’essere innanzitutto un movimento culturale.”
-                </blockquote>
-
-                <h3 style="margin-top: 25px; color: var(--accent-color);">La strage di Via D’Amelio</h3>
-                <p>Il 19 luglio 1992 Paolo Borsellino venne assassinato dalla mafia nella strage di Via D’Amelio, a Palermo. Un’autobomba esplose sotto la casa della madre del magistrato, causando la morte di Borsellino e di cinque agenti della sua scorta.</p>
-            </section>
-
-            <section style="flex: 0.8; display: flex; flex-direction: column; gap: 30px; justify-content: center;">
-                <div class="art-img-box" style="height: 280px; width: 100%;">
-                    <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=600" alt="Arte 1" style="width: 100%; height: 100%; object-fit: cover;">
+        <section class="law-grid" aria-label="Le tappe della legislazione">
+            <article class="law-card" id="codice-rosso">
+                <figure class="law-media">
+                    <img src="gazzettaufficiale.jpg" alt="Pagina della Gazzetta Ufficiale con evidenziato il riferimento alla legge 69 del 2019" loading="lazy" decoding="async">
+                    <figcaption class="law-photo-caption">Legge 69/2019</figcaption>
+                </figure>
+                <div class="law-card-body">
+                    <p class="card-kicker">Tappa 01 · 2019</p>
+                    <h2>Cos'è il Codice Rosso</h2>
+                    <p>La legge 19 luglio 2019, n. 69, conosciuta come <em>Codice Rosso</em>, ha rafforzato la tutela delle vittime di violenza domestica e di genere.</p>
+                    <p>Per alcuni reati prevede una maggiore tempestività nell'ascolto della persona offesa e nell'avvio delle procedure. Il nome richiama l'urgenza con cui queste situazioni devono essere affrontate.</p>
+                    <div class="law-note"><strong>In vigore dal 9 agosto 2019.</strong> Le misure e i termini si applicano ai casi previsti dalla legge.</div>
                 </div>
-                <div class="art-img-box" style="height: 340px; width: 90%; align-self: flex-end;">
-                    <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=600" alt="Arte 2" style="width: 100%; height: 100%; object-fit: cover;">
+            </article>
+
+            <article class="law-card" id="svolta-2019">
+                <figure class="law-media">
+                    <img src="codice_penale.png" alt="Pagina del Codice Penale accanto a impronte digitali e a una lente d'ingrandimento" loading="lazy" decoding="async">
+                    <figcaption class="law-photo-caption">Nuove fattispecie penali</figcaption>
+                </figure>
+                <div class="law-card-body">
+                    <p class="card-kicker">Tappa 02 · La procedura</p>
+                    <h2>La svolta del 2019</h2>
+                    <p>Per determinati reati, il pubblico ministero deve assumere informazioni dalla persona offesa — o da chi ha denunciato i fatti — entro tre giorni dall'iscrizione della notizia di reato.</p>
+                    <p>La legge ha inoltre introdotto nuove fattispecie nel Codice Penale, tra cui:</p>
+                    <ul class="law-points">
+                        <li>diffusione illecita di immagini o video sessualmente espliciti;</li>
+                        <li>costrizione o induzione al matrimonio;</li>
+                        <li>deformazione permanente dell'aspetto del viso;</li>
+                        <li>violazione dei provvedimenti di allontanamento e del divieto di avvicinamento.</li>
+                    </ul>
+                    <div class="law-note">Sono state inoltre inasprite le pene per reati come maltrattamenti, atti persecutori e violenza sessuale.</div>
                 </div>
-            </section>
+            </article>
 
-        </div>
+            <article class="law-card" id="tutele-2023">
+                <figure class="law-media">
+                    <img src="bracciale_antistalking.png" alt="Un carabiniere mostra un dispositivo associato al braccialetto elettronico" loading="lazy" decoding="async">
+                    <figcaption class="law-photo-caption">Braccialetto elettronico</figcaption>
+                </figure>
+                <div class="law-card-body">
+                    <p class="card-kicker">Tappa 03 · 2023</p>
+                    <h2>Le tutele si rafforzano</h2>
+                    <p>La legge 122/2023 ha rafforzato il rispetto della procedura dei tre giorni. La legge 168/2023 ha ampliato gli strumenti di prevenzione e protezione, intervenendo, tra l'altro, su:</p>
+                    <ul class="law-points">
+                        <li>ammonimento del questore;</li>
+                        <li>divieto di avvicinamento e controllo tramite braccialetto elettronico, nei casi previsti dalla legge;</li>
+                        <li>arresto in flagranza differita, nei casi e nei termini previsti, anche sulla base di documentazione video, fotografica o digitale.</li>
+                    </ul>
+                </div>
+            </article>
 
+            <article class="law-card" id="femminicidio-2025">
+                <figure class="law-media">
+                    <img src="legge181-2025.png" alt="Sagoma di donna viola con un fiore stilizzato sul volto" loading="lazy" decoding="async">
+                    <figcaption class="law-photo-caption">Legge 181/2025</figcaption>
+                </figure>
+                <div class="law-card-body">
+                    <p class="card-kicker">Tappa 04 · 2025</p>
+                    <h2>Il femminicidio diventa un delitto autonomo</h2>
+                    <p>La legge 2 dicembre 2025, n. 181, in vigore dal 17 dicembre 2025, ha introdotto nel Codice Penale il delitto di femminicidio, all'articolo 577-bis, punito con l'ergastolo.</p>
+                    <p>La norma riguarda l'uccisione di una donna quando il fatto è commesso come atto di odio, discriminazione o prevaricazione, come atto di controllo, possesso o dominio in quanto donna, oppure in relazione al rifiuto della donna di instaurare o mantenere un rapporto affettivo o alla limitazione delle sue libertà individuali.</p>
+                    <div class="law-note">La legge riconosce specificamente la matrice di genere e le dinamiche di dominio previste dalla fattispecie.</div>
+                </div>
+            </article>
+        </section>
+
+        <section class="law-reflection" aria-labelledby="riflessione-title">
+            <p class="card-kicker">Oltre le norme</p>
+            <h2 id="riflessione-title">La tutela è anche una responsabilità collettiva.</h2>
+            <p>La legislazione ha introdotto strumenti sempre più specifici per prevenire la violenza, proteggere le vittime e punire i responsabili. Le leggi, però, non bastano da sole: servono anche prevenzione, servizi accessibili e un cambiamento culturale che rifiuti discriminazione, controllo e sopraffazione.</p>
+            <a class="help-link" href="aiuto.html">Cerchi ascolto o supporto? Vai alla pagina Chiedere aiuto &rarr;</a>
+        </section>
+
+        <section class="law-sources" aria-labelledby="fonti-title">
+            <p class="card-kicker">Per approfondire</p>
+            <h2 id="fonti-title">Fonti e approfondimenti</h2>
+            <p>Riferimenti istituzionali per consultare i testi delle leggi e il quadro normativo.</p>
+            <ul class="source-list">
+                <li><a href="https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2019-07-25&amp;atto.codiceRedazionale=19G00076&amp;atto.articolo.numero=0&amp;atto.articolo.sottoArticolo=1&amp;atto.articolo.sottoArticolo1=0" target="_blank" rel="noopener noreferrer">Normattiva · Legge 69/2019 (Codice Rosso)</a></li>
+                <li><a href="https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2023-09-15&amp;atto.codiceRedazionale=23G00132&amp;atto.articolo.numero=0&amp;atto.articolo.sottoArticolo=1&amp;atto.articolo.sottoArticolo1=0" target="_blank" rel="noopener noreferrer">Normattiva · Legge 122/2023</a></li>
+                <li><a href="https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2023-11-24&amp;atto.codiceRedazionale=23G00178&amp;atto.articolo.numero=0&amp;atto.articolo.sottoArticolo=1&amp;atto.articolo.sottoArticolo1=0" target="_blank" rel="noopener noreferrer">Normattiva · Legge 168/2023</a></li>
+                <li><a href="https://www.gazzettaufficiale.it/eli/id/2025/12/02/25G00187/SG" target="_blank" rel="noopener noreferrer">Gazzetta Ufficiale · Legge 181/2025</a></li>
+                <li><a href="https://temi.camera.it/leg19/temi/violenza-contro-le-donne_d.html" target="_blank" rel="noopener noreferrer">Camera dei deputati · Violenza contro le donne e violenza domestica</a></li>
+            </ul>
+        </section>
     </main>
+
     <script src="script.js"></script>
 </body>
 </html>
