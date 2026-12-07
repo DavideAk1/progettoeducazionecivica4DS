@@ -3,82 +3,210 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>I Danni dell'Ecomafia - Le Radici della Legalità</title>
+    <meta name="description" content="Un percorso per riconoscere gli stereotipi di genere tra giovani, relazioni, linguaggio e tecnologia, e immaginare modi per superarli.">
+    <title>Stereotipi di genere | Oltre il silenzio</title>
     <link rel="stylesheet" href="style.css">
-    <style>
-        /* Animazione specifica per questo layout: sollevamento e zoom */
-        .eco-card {
-            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
-        }
-        .eco-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(141, 19, 36, 0.35);
-        }
-        .eco-card img {
-            transition: transform 0.5s ease;
-        }
-        .eco-card:hover img {
-            transform: scale(1.05);
-        }
-    </style>
 </head>
 <body>
     <div class="page-transition-overlay"></div>
-    
-    <button id="theme-toggle" class="theme-toggle-btn">
-        <span class="icon-sun">☀️</span>
-        <span class="icon-moon">🌙</span>
+
+    <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Cambia tema">
+        <span class="icon-sun" aria-hidden="true">☀️</span>
+        <span class="icon-moon" aria-hidden="true">🌙</span>
     </button>
-    
-    <nav class="subpage-nav">
+
+    <nav class="subpage-nav stereotypes-nav">
         <a href="index.html#site-content" class="back-btn">&larr; Torna alla Home</a>
-        <span class="nav-page-title">Danni dell'Ecomafia</span>
+        <span class="nav-page-title">Stereotipi di genere</span>
     </nav>
 
-    <main class="container subpage-content">
-        
-        <header style="margin-bottom: 50px; text-align: center;">
-            <h1 style="font-size: 2.8rem; letter-spacing: 1px;">I Danni dell'Ecomafia</h1>
-            <p class="subtitle" style="color: var(--accent-color); font-weight: bold; font-size: 1.2rem; margin-top: 10px;">
-                Crimini contro l'Ambiente e la Salute
-            </p>
+    <main class="container subpage-content stereotypes-page">
+        <header class="stereotypes-hero">
+            <div class="stereotypes-hero-copy">
+                <p class="stereotypes-eyebrow">Compito 3 <span aria-hidden="true">/</span> Identità, società, libertà</p>
+                <h1>Stereotipi di genere:<br><span>quando le differenze diventano pregiudizi</span></h1>
+                <p class="stereotypes-intro">Idee che sembrano normali possono trasformarsi in aspettative, limitare le scelte e influenzare il modo in cui ci relazioniamo. Riconoscerle è il primo passo per cambiarle.</p>
+            </div>
+            <aside class="stereotypes-hero-note" aria-label="Temi trattati">
+                <span class="hero-note-index">01 — 06</span>
+                <p>Un percorso tra</p>
+                <ul>
+                    <li>ruoli e aspettative</li>
+                    <li>relazioni e rispetto</li>
+                    <li>parole e tecnologia</li>
+                </ul>
+                <span class="hero-note-mark" aria-hidden="true">≠</span>
+            </aside>
         </header>
 
-        <section style="max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
-            
-            <div class="text-column-glass eco-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
-                <div style="height: 220px; overflow: hidden; width: 100%;">
-                    <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=600" alt="Ambiente 1" style="width: 100%; height: 100%; object-fit: cover;">
-                </div>
-                <div style="padding: 30px; flex-grow: 1;">
-                    <h3 style="color: var(--accent-color); margin-bottom: 15px;">Chi era Paolo Borsellino</h3>
-                    <p style="font-size: 0.95rem; margin: 0;">Nato a Palermo il 19 gennaio 1940, dedicò tutta la sua vita alla lotta contro la mafia, diventando uno dei simboli più importanti della giustizia e del coraggio civile in Italia.</p>
+        <nav class="stereotypes-index" aria-label="Indice della pagina">
+            <a href="#definizione">Cosa sono</a>
+            <a href="#giovani">I dati</a>
+            <a href="#relazioni">Le relazioni</a>
+            <a href="#parole">Le parole</a>
+            <a href="#tecnologia">La tecnologia</a>
+            <a href="#cambiamento">Come superarli</a>
+        </nav>
+
+        <section class="stereotypes-section definition-section" id="definizione">
+            <div class="section-heading-block">
+                <span class="section-number">01</span>
+                <div>
+                    <p class="section-kicker">Il punto di partenza</p>
+                    <h2>Cosa sono gli stereotipi di genere?</h2>
                 </div>
             </div>
-
-            <div class="text-column-glass eco-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
-                <div style="height: 220px; overflow: hidden; width: 100%;">
-                    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=600" alt="Ambiente 2" style="width: 100%; height: 100%; object-fit: cover;">
+            <div class="definition-layout">
+                <div class="section-copy">
+                    <p>Gli stereotipi di genere sono convinzioni che attribuiscono determinati ruoli, caratteristiche e comportamenti alle persone in base al loro genere.</p>
+                    <p>Alcuni esempi sono pensare che le ragazze debbano essere sempre belle e curate, che i ragazzi siano più portati per le materie scientifiche o che le donne debbano occuparsi maggiormente della casa e dei figli.</p>
                 </div>
-                <div style="padding: 30px; flex-grow: 1;">
-                    <h3 style="color: var(--accent-color); margin-bottom: 15px;">La lotta contro la mafia</h3>
-                    <p style="font-size: 0.95rem; margin: 0;">Insieme al magistrato Giovanni Falcone combatté la criminalità organizzata siciliana, in particolare l’organizzazione mafiosa chiamata Cosa Nostra negli anni '80.</p>
-                </div>
+                <aside class="definition-callout">
+                    <span class="callout-symbol" aria-hidden="true">“</span>
+                    <p>Queste idee, anche se a volte sembrano innocue, possono limitare la libertà delle persone e creare disuguaglianze.</p>
+                </aside>
             </div>
-
-            <div class="text-column-glass eco-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
-                <div style="height: 220px; overflow: hidden; width: 100%;">
-                    <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=600" alt="Ambiente 3" style="width: 100%; height: 100%; object-fit: cover;">
-                </div>
-                <div style="padding: 30px; flex-grow: 1;">
-                    <h3 style="color: var(--accent-color); margin-bottom: 15px;">La strage di Via D'Amelio</h3>
-                    <p style="font-size: 0.95rem; margin: 0;">Il 19 luglio 1992 venne assassinato dalla mafia in una strage che causò la morte di cinque agenti della sua scorta: Agostino, Walter, Vincenzo, Emanuela e Claudio.</p>
-                </div>
-            </div>
-
         </section>
 
+        <section class="stereotypes-section data-section" id="giovani">
+            <div class="section-heading-block">
+                <span class="section-number">02</span>
+                <div>
+                    <p class="section-kicker">Cosa dicono i dati</p>
+                    <h2>Gli stereotipi tra i giovani</h2>
+                </div>
+            </div>
+            <div class="data-intro">
+                <p>Potremmo pensare che nella società di oggi gli stereotipi siano ormai superati, ma i dati dimostrano il contrario. Secondo un’indagine Istat, alcune idee tradizionali sono ancora presenti tra le nuove generazioni. Le percentuali su bellezza, faccende domestiche e materie scientifiche, ingegneristiche e tecnologiche riguardano ragazze e ragazzi dagli 11 ai 19 anni; il dato sulla gelosia si riferisce invece ai giovani tra i 14 e i 19 anni.</p>
+            </div>
+            <div class="stats-grid">
+                <article class="stat-card stat-card-featured">
+                    <p class="stat-value">56,4<span>%</span></p>
+                    <p>pensa che la bellezza sia più importante per le ragazze</p>
+                    <span class="stat-label">Bellezza e aspettative</span>
+                </article>
+                <article class="stat-card stat-card-emphasis">
+                    <p class="stat-value">29,1<span>%</span></p>
+                    <p>dei giovani tra i 14 e i 19 anni considera la gelosia una dimostrazione d’amore</p>
+                    <span class="stat-label">Amore o controllo?</span>
+                </article>
+                <article class="stat-card">
+                    <p class="stat-value">24,9<span>%</span></p>
+                    <p>ritiene che gli uomini siano meno adatti alle faccende domestiche</p>
+                    <span class="stat-label">Ruoli in casa</span>
+                </article>
+                <article class="stat-card">
+                    <p class="stat-value">21,2<span>%</span></p>
+                    <p>pensa che i ragazzi siano più portati per le materie scientifiche, ingegneristiche e tecnologiche</p>
+                    <span class="stat-label">Attitudini e studio</span>
+                </article>
+            </div>
+            <p class="source-note">Fonte: Istat, <cite>Stereotipi sui ruoli di genere: il punto di vista di ragazze e ragazzi</cite>, luglio 2025.</p>
+            <p class="source-note"><a class="source-link" href="https://www.istat.it/comunicato-stampa/stereotipi-di-genere-e-immagine-sociale-della-violenza-2023/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Approfondisci: Istat, “Stereotipi di genere e immagine sociale della violenza: il punto di vista di ragazze e ragazzi” (2023)</a></p>
+            <p class="data-reflection">Questi risultati fanno riflettere: certi pregiudizi sono ancora presenti anche tra le nuove generazioni.</p>
+        </section>
+
+        <section class="stereotypes-section relationship-section" id="relazioni">
+            <div class="section-heading-block">
+                <span class="section-number">03</span>
+                <div>
+                    <p class="section-kicker">Rispetto reciproco</p>
+                    <h2>Stereotipi e relazioni sentimentali</h2>
+                </div>
+            </div>
+            <div class="relationship-layout">
+                <div class="section-copy relationship-copy">
+                    <p>Gli stereotipi possono influenzare anche il modo in cui viviamo le relazioni. Per esempio, spesso si confonde la gelosia con l’amore, arrivando a considerare normali comportamenti come controllare il telefono, le amicizie o i social del proprio partner.</p>
+                    <p class="relationship-highlight">In realtà, una relazione sana si basa sulla fiducia, sul rispetto e sulla libertà reciproca, non sul controllo.</p>
+                    <p>È importante riconoscere questi comportamenti e non considerarli normali, perché possono contribuire a creare situazioni di disuguaglianza e mancanza di rispetto.</p>
+                </div>
+                <div class="relationship-infographic" aria-label="Una relazione sana si basa su fiducia, rispetto e libertà reciproca, non sul controllo">
+                    <h2 class="principle-label">Relazione Sana:</h2>
+                    <div class="relationship-values">
+                        <span>Fiducia</span>
+                        <span>Rispetto</span>
+                        <span>Libertà<br>Reciproca</span>
+                    </div>
+                    <div class="control-contrast">
+                        <span class="control-not" aria-hidden="true">≠</span>
+                        <span class="control-word">Controllo</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stereotypes-section language-section" id="parole">
+            <div class="section-heading-block">
+                <span class="section-number">04</span>
+                <div>
+                    <p class="section-kicker">Il potere di nominare</p>
+                    <h2>Le parole contano</h2>
+                </div>
+            </div>
+            <div class="language-layout">
+                <div class="section-copy">
+                    <p>Gli stereotipi si manifestano anche attraverso il linguaggio. Come spiega la sociolinguista Vera Gheno, le parole che utilizziamo contribuiscono a rappresentare la società.</p>
+                    <p>Termini come <em>ministra</em>, <em>sindaca</em> e <em>ingegnera</em> sono forme femminili corrette. Utilizzarle significa riconoscere la presenza delle donne in tutti gli ambiti professionali e istituzionali.</p>
+                </div>
+                <aside class="words-panel" aria-label="Esempi di professioni al femminile">
+                    <span>ministra</span>
+                    <span>sindaca</span>
+                    <span>ingegnera</span>
+                    <p>Anche il linguaggio può contribuire a superare vecchi pregiudizi.</p>
+                </aside>
+            </div>
+            <p class="source-note">Approfondimenti: Vera Gheno, “Le parole raccontano chi siamo” e “Femminili singolari”; Centro Elena Cornaro, “Parole che contano”.</p>
+        </section>
+
+        <section class="stereotypes-section technology-section" id="tecnologia">
+            <div class="section-heading-block">
+                <span class="section-number">05</span>
+                <div>
+                    <p class="section-kicker">Pregiudizi digitali</p>
+                    <h2>Gli stereotipi nella tecnologia</h2>
+                </div>
+            </div>
+            <p class="section-lead">I pregiudizi di genere sono presenti persino nell’intelligenza artificiale. La tecnologia non è sempre neutrale: può riflettere idee stereotipate già presenti nella società.</p>
+            <div class="technology-grid">
+                <article class="technology-card">
+                    <span class="technology-index">A / IA</span>
+                    <h3>Intelligenza artificiale</h3>
+                    <img class="technology-image" src="pregiudizi-ia-genere.png" alt="Illustrazione di un’intelligenza artificiale circondata da stereotipi sulle capacità di donne e uomini" loading="lazy" decoding="async">
+                    <p>Uno studio UNESCO del 2024 sull’intelligenza artificiale generativa ha evidenziato come alcuni modelli possano riprodurre stereotipi, associando le donne alla famiglia e alla casa e gli uomini alla carriera e al mondo degli affari.</p>
+                </article>
+                <article class="technology-card">
+                    <span class="technology-index">B / VOCE</span>
+                    <h3>Assistenti vocali</h3>
+                    <img class="technology-image" src="stereotipi-assistenti-vocali.png" alt="Assistente vocale con richieste domestiche sul lato femminile e comandi tecnologici sul lato maschile" loading="lazy" decoding="async">
+                    <p>Un altro esempio riguarda assistenti vocali come Siri e Alexa. Il rapporto UNESCO del 2019, <cite>I’d Blush If I Could</cite>, ha evidenziato come la scelta di voci femminili e risposte particolarmente accondiscendenti possa riprodurre lo stereotipo della donna servizievole e remissiva.</p>
+                </article>
+            </div>
+            <p class="technology-conclusion">Anche gli strumenti che usiamo ogni giorno possono trasmettere e rafforzare idee stereotipate.</p>
+            <p class="source-note">Fonti: <a class="source-link" href="https://www.unesco.org/en/articles/generative-ai-unesco-study-reveals-alarming-evidence-regressive-gender-stereotypes?hub=70286&amp;utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">UNESCO/IRCAI, <cite>Challenging Systematic Prejudices</cite> (2024)</a>; <a class="source-link" href="https://www.unesco.org/en/articles/women-tech-id-blush-if-i-could?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">UNESCO, <cite>I’d Blush If I Could</cite> (2019)</a>. Per approfondire: TechXplore e Dezeen.</p>
+        </section>
+
+        <section class="stereotypes-section change-section" id="cambiamento">
+            <div class="section-heading-block">
+                <span class="section-number">06</span>
+                <div>
+                    <p class="section-kicker">Dalle idee alle scelte</p>
+                    <h2>Come andare oltre gli stereotipi?</h2>
+                </div>
+            </div>
+            <div class="change-layout">
+                <div class="section-copy">
+                    <p>Superare gli stereotipi significa imparare a mettere in discussione le convinzioni che consideriamo normali, riconoscere le capacità di ogni persona e permettere a tutti di scegliere liberamente il proprio futuro.</p>
+                    <p>Significa anche costruire relazioni basate sul rispetto e sulla fiducia, senza giustificare il controllo o la gelosia. Il cambiamento parte dalle piccole cose: dalle parole che utilizziamo e dai comportamenti che adottiamo ogni giorno.</p>
+                </div>
+                <div class="change-steps" aria-label="Tre gesti per andare oltre gli stereotipi">
+                    <p><span>01</span> Mettere in discussione le convinzioni</p>
+                    <p><span>02</span> Rispettare le scelte di ogni persona</p>
+                    <p><span>03</span> Scegliere parole e comportamenti inclusivi</p>
+                </div>
+            </div>
+        </section>
     </main>
+
     <script src="script.js"></script>
 </body>
 </html>
